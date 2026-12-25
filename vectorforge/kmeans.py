@@ -13,6 +13,6 @@ def kmeans(vectors, n_clusters, n_iters=20, seed=0):
         for c in range(n_clusters):
             members = vectors[labels == c]
             if len(members) >0 :
-                centres[c] = np.mean(axis=0)
+                centres[c] = members.mean(axis=0)
 
     return centres , labels 
