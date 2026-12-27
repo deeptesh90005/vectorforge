@@ -18,3 +18,17 @@ class IVFIndex:
         rows = np.concatenate([self.lists[c] for c in nearest])
         sub_ids = [self.ids[r] for r in rows]
         return brute_search(self.vectors[rows], sub_ids, q, k , metric)
+
+    def save(self, path):
+        lists = {f"list_{c}": rows for c, rows in enumerate(self.lists)}
+        np.savez(path, vectors= self.vectors, ids=np.array(self.ids), centres=self.centres, **lists)
+
+    @classmethod
+    def load(cls, path):
+        data = np.load(path)
+        index = cls(n_clusters=len(data["centres"]))
+        index.vectors = data["vectors"]
+        index.ids = data["ids"].tolist()
+        index.centres = data["centres"]
+        index.lists = [data[f"list_{c}"] for c in range(index.n_clusters)]
+        return index
