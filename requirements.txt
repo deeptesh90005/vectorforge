@@ -1,0 +1,5 @@
+numpy
+pytest
+matplotlib
+h5py
+sentence-transformers
