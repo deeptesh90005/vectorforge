@@ -1,0 +1,12 @@
+Concrete gains strength as it cures.
+Steel bars help concrete resist tension.
+A truss carries loads through its members.
+Open channel flow has a free water surface.
+Neural networks learn patterns from data.
+Clustering groups similar points together.
+A decision tree splits data using questions.
+Gradient descent reduces a model's error.
+Cricket is played between two teams of eleven.
+A football match lasts ninety minutes.
+Badminton players hit a shuttlecock over a net.
+Chess is a game of strategy.
