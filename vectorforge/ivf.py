@@ -8,6 +8,10 @@ class IVFIndex:
         self.n_clusters = n_clusters
 
     def build(self, vectors, ids):
+        if len(ids) != len(vectors):
+            raise ValueError("need one id per vector")
+        if len(set(ids)) != len(ids):
+            raise ValueError("ids must be unique")
         self.vectors, self.ids = vectors, ids
         self.centres, labels = kmeans(vectors, self.n_clusters)
         self.lists= [np.where(labels == c)[0] for c in range (self.n_clusters)]
